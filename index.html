@@ -291,6 +291,10 @@
   }
   function withCur(n){ return money(n) + ' ج'; }
 
+  function todayISO(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
   function monthKey(d){
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
   }
@@ -553,7 +557,7 @@
     el('base').value = m.base === null ? '' : String(m.base);
     el('target').value = m.target === null ? '' : String(m.target);
     el('pct').value = m.pct === null ? '' : String(m.pct);
-    el('expDate').value = monthKey(new Date()) === cur ? new Date().toISOString().slice(0, 10) : cur + '-01';
+    el('expDate').value = monthKey(new Date()) === cur ? todayISO() : cur + '-01';
     var hint = el('pctHint');
     if (inherited) hint.textContent = 'النسبة (' + m.pct + '%) منقولة من الشهر اللي فات — غيّرها لو عايز.';
   }
@@ -597,7 +601,7 @@
     if (amount === null || amount <= 0) { el('expAmount').focus(); return; }
     var m = month(cur);
     var name = (el('expName').value || '').trim();
-    var date = el('expDate').value || (monthKey(new Date()) === cur ? new Date().toISOString().slice(0, 10) : cur + '-01');
+    var date = el('expDate').value || (monthKey(new Date()) === cur ? todayISO() : cur + '-01');
     m.expenses.push({
       id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       name: name,
@@ -620,7 +624,7 @@
       var blob = new Blob([payload()], { type: 'application/json' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'masareef-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+      a.download = 'masareef-backup-' + todayISO() + '.json';
       document.body.appendChild(a);
       a.click();
       setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
